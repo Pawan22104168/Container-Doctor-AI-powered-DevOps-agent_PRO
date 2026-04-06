@@ -252,7 +252,7 @@ Scroll down to see the full diagnosis including config suggestions like "Review 
 ![Detailed Diagnosis with Config Suggestions](docs/assets/Screenshot%20From%202026-04-05%2016-33-08.png)
 
 ### 🔐 Multi-Step Authorization — Password Prompt
-Clicking **REPAIR** triggers the authorization handshake. Only verified engineers with the correct `DASHBOARD_PASSWORD` can apply fixes.
+Clicking **REPAIR** triggers the authorization handshake. Only verified engineers with the correct `DASHBOARD_PASSWORD(default= admin123)` can apply fixes.
 
 ![Authorized Action Required — Password Prompt](docs/assets/Screenshot%20From%202026-04-05%2016-33-35.png)
 
