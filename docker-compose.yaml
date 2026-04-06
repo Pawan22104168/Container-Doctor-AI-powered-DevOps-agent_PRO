@@ -4,19 +4,28 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: container_doctor
+    user: root
+    privileged: true
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/run/docker.sock:/var/run/docker.sock:z
+      - ./data:/app/data
     environment:
       - GEMINI_API_KEY=${GEMINI_API_KEY}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-1.5-flash}
-      - TARGET_CONTAINERS=web,api,db
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.0-flash}
+      - TARGET_CONTAINERS=${TARGET_CONTAINERS:-*}
       - CHECK_INTERVAL=${CHECK_INTERVAL:-30}
       - LOG_LINES=${LOG_LINES:-50}
-      - AUTO_FIX=${AUTO_FIX:-true}
+      - AUTO_FIX_MODE=${AUTO_FIX_MODE:-MANUAL}
       - SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL:-}
       - MAX_DIAGNOSES_PER_HOUR=${MAX_DIAGNOSES_PER_HOUR:-20}
+      - DOCTOR_POLICIES=${DOCTOR_POLICIES:-db:NEVER_RESTART}
+      - STATE_FILE=${STATE_FILE:-/app/data/doctor_state.json}
+      - DASHBOARD_PASSWORD=${DASHBOARD_PASSWORD:-admin123}
+      - DOCKER_HOST=unix:///var/run/docker.sock
     ports:
       - "8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       db:
         condition: service_healthy
@@ -59,16 +68,16 @@ services:
     image: postgres:15
     container_name: db
     environment:
-      - POSTGRES_USER=${POSTGRES_USER}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres123}
+      - POSTGRES_DB=${POSTGRES_DB:-dockerdb}
     volumes:
       - db_data:/var/lib/postgresql/data
     ports:
       - "5432:5432"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-dockerdb}"]
       interval: 10s
       timeout: 5s
       retries: 5

@@ -63,5 +63,12 @@ def get_users():
         return jsonify({"error": str(e)}), 500
 
 
+@app.route("/crash")
+def crash():
+    # Intentionally trigger an error trace for the container doctor to pick up
+    logger.error("FATAL EXCEPTION: Out of memory panic. Connection to Postgres timeout. Crash.")
+    return jsonify({"error": "Simulated fatal error generated!"}), 500
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
