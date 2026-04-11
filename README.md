@@ -249,30 +249,21 @@ Clean separation of duties: view historical dismissed incidents or active outage
 Hot-swap AI providers (Gemini / Ollama) or upgrade inference models dynamically right from the dashboard without code reloads.
 ![Provider Settings](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-02-54.png)
 
-<<<<<<< HEAD
 ### 📋 Detailed Diagnosis View with Config Suggestions
 Scroll down to see the full diagnosis including config suggestions like "Review database connection string" and "Implement connection pooling."
-
 ![Detailed Diagnosis with Config Suggestions](docs/assets/Screenshot%20From%202026-04-05%2016-33-08.png)
 
 ### 🔐 Multi-Step Authorization — Password Prompt
-Clicking **REPAIR** triggers the authorization handshake. Only verified engineers with the correct `DASHBOARD_PASSWORD(default= admin123)` can apply fixes.
-
-![Authorized Action Required — Password Prompt](docs/assets/Screenshot%20From%202026-04-05%2016-33-35.png)
+Clicking **REPAIR** triggers the authorization handshake. Only verified engineers with the correct `DASHBOARD_PASSWORD` (default: `admin123`) can apply fixes.
+![Authorized Action Required — Password Prompt](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-03-14.png)
 
 ### ✅ Successful Repair Confirmation
 After entering the correct password, the container is restarted and the user receives a "Restarted" confirmation dialog.
-
 ![Repair Success — Container Restarted](docs/assets/Screenshot%20From%202026-04-05%2016-33-55.png)
-=======
-### 🔐 Multi-Step Authorization
-Security-first architecture: clicking REPAIR requires successful credential verification to enforce team compliance.
-![Password Prompt](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-03-14.png)
->>>>>>> 8ade23a (feat: Complete PRO Dashboard features, filtering, and refined README)
 
 ### 💬 Slack Integration — Live Alerts Channel
-Real-time alerts posted to your designated Slack channel for offline monitoring.
-![Slack Alerts](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-03-41.png)
+Real-time alerts posted to your designated Slack channel with severity badges, root cause analysis, container names, suggested fixes, and impact assessments.
+![Slack Alerts — Live Diagnosis Feed](docs/assets/Screenshot%20From%202026-04-05%2016-35-27.png)
 
 ### 🎁 Incident Bundle Inspector
 Easily review the raw diagnostic logs, docker-state anomalies, and AI prompt context that generated the active alert.
