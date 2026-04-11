@@ -1,0 +1,10 @@
+{
+  "id": "res_01",
+  "category": "resource",
+  "description": "OOM killer",
+  "logs": "java.lang.OutOfMemoryError: Java heap space\nKilled process 42 (java) total-vm:2GB anon-rss:1800MB\nOOM killer invoked\n",
+  "ground_truth": {
+    "severity": "high",
+    "root_cause_keywords": ["memory", "heap", "OOM"]
+  }
+}

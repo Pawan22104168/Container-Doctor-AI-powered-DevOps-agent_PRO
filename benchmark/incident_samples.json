@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "category": "infrastructure",
+    "container": "web",
+    "logs": "2024-01-15 10:23:11 ERROR network timeout connecting to backend:8080 after 30s\n2024-01-15 10:23:12 WARN retrying connection attempt 2/3\n2024-01-15 10:23:14 ERROR connection refused: backend:8080\n2024-01-15 10:23:14 FATAL upstream service unreachable, aborting request",
+    "telemetry": {"cpu_pct": 12.0, "mem_mb": 180.0, "net_rx_mb": 0.01, "net_tx_mb": 0.0, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "Network connectivity failure to downstream backend service",
+      "severity": "high",
+      "category": "infrastructure/network"
+    }
+  },
+  {
+    "id": 2,
+    "category": "infrastructure",
+    "container": "proxy",
+    "logs": "ERROR: DNS resolution failed for db.internal\nWARN: No route to host: 10.0.0.5\nERROR: Health check failed 3 times in a row\nFATAL: Shutting down proxy",
+    "telemetry": {"cpu_pct": 5.0, "mem_mb": 90.0, "net_rx_mb": 0.0, "net_tx_mb": 0.0, "restart_count": 2},
+    "ground_truth": {
+      "root_cause": "DNS resolution failure causing service discovery breakdown",
+      "severity": "high",
+      "category": "infrastructure/dns"
+    }
+  },
+  {
+    "id": 3,
+    "category": "infrastructure",
+    "container": "worker",
+    "logs": "WARNING: disk usage at 94%\nERROR: failed to write temp file: no space left on device\nERROR: job queue write failed\nWARN: 423 jobs dropped due to disk full",
+    "telemetry": {"cpu_pct": 45.0, "mem_mb": 310.0, "net_rx_mb": 2.1, "net_tx_mb": 0.8, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "Disk exhaustion preventing job queue writes",
+      "severity": "high",
+      "category": "infrastructure/disk"
+    }
+  },
+  {
+    "id": 4,
+    "category": "infrastructure",
+    "container": "loadbalancer",
+    "logs": "WARN: upstream node web-1 health check failed\nWARN: upstream node web-2 health check failed\nERROR: all upstream nodes unhealthy, returning 503\nINFO: circuit breaker OPEN",
+    "telemetry": {"cpu_pct": 3.0, "mem_mb": 60.0, "net_rx_mb": 0.2, "net_tx_mb": 0.1, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "All upstream web nodes failing health checks, circuit breaker opened",
+      "severity": "high",
+      "category": "infrastructure/loadbalancer"
+    }
+  },
+  {
+    "id": 5,
+    "category": "infrastructure",
+    "container": "monitoring",
+    "logs": "INFO: starting metrics collection\nWARN: docker daemon unreachable: connection refused\nERROR: cannot list containers: Get http://docker.sock: dial unix /var/run/docker.sock: connect: no such file or directory",
+    "telemetry": {"cpu_pct": 8.0, "mem_mb": 120.0, "net_rx_mb": 0.0, "net_tx_mb": 0.0, "restart_count": 1},
+    "ground_truth": {
+      "root_cause": "Docker socket not mounted or accessible, daemon connectivity lost",
+      "severity": "medium",
+      "category": "infrastructure/docker_daemon"
+    }
+  },
+  {
+    "id": 6,
+    "category": "infrastructure",
+    "container": "cache",
+    "logs": "INFO: Redis started\nWARN: memory usage 95% of maxmemory\nERROR: OOM command not allowed when used memory > maxmemory\nWARN: 2048 keys evicted in last 60s",
+    "telemetry": {"cpu_pct": 22.0, "mem_mb": 980.0, "net_rx_mb": 12.5, "net_tx_mb": 8.3, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "Redis exceeded maxmemory limit, triggering aggressive eviction",
+      "severity": "high",
+      "category": "infrastructure/memory"
+    }
+  },
+  {
+    "id": 7,
+    "category": "infrastructure",
+    "container": "gateway",
+    "logs": "ERROR: SSL certificate expired: valid until 2024-01-14\nWARN: TLS handshake failed with client 192.168.1.10\nERROR: 503 all requests failing TLS validation",
+    "telemetry": {"cpu_pct": 6.0, "mem_mb": 200.0, "net_rx_mb": 0.5, "net_tx_mb": 0.2, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "SSL certificate expired, blocking all TLS connections",
+      "severity": "high",
+      "category": "infrastructure/tls"
+    }
+  },
+  {
+    "id": 8,
+    "category": "infrastructure",
+    "container": "scheduler",
+    "logs": "INFO: checking for available resources\nWARN: CPU quota exceeded for container\nERROR: task failed to start - insufficient CPU shares\nWARN: 5 pending tasks waiting for resources",
+    "telemetry": {"cpu_pct": 98.5, "mem_mb": 420.0, "net_rx_mb": 0.1, "net_tx_mb": 0.05, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "CPU resource exhaustion with tasks queued waiting for CPU shares",
+      "severity": "high",
+      "category": "infrastructure/cpu"
+    }
+  },
+  {
+    "id": 9,
+    "category": "infrastructure",
+    "container": "collector",
+    "logs": "INFO: connecting to message broker\nERROR: Connection to kafka:9092 refused\nWARN: retrying in 5s (attempt 3/5)\nFATAL: max retries exceeded, shutting down",
+    "telemetry": {"cpu_pct": 4.0, "mem_mb": 150.0, "net_rx_mb": 0.0, "net_tx_mb": 0.0, "restart_count": 3},
+    "ground_truth": {
+      "root_cause": "Kafka broker unreachable causing collector crash loop",
+      "severity": "high",
+      "category": "infrastructure/network"
+    }
+  },
+  {
+    "id": 10,
+    "category": "infrastructure",
+    "container": "api",
+    "logs": "WARN: file descriptor limit approaching: 980/1024\nERROR: accept tcp: too many open files\nWARN: dropping incoming connections\nERROR: failed to accept new connection",
+    "telemetry": {"cpu_pct": 55.0, "mem_mb": 340.0, "net_rx_mb": 45.0, "net_tx_mb": 38.0, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "File descriptor limit exhausted due to high traffic and connection leaks",
+      "severity": "high",
+      "category": "infrastructure/resource"
+    }
+  },
+  {
+    "id": 11,
+    "category": "app_runtime",
+    "container": "api",
+    "logs": "ERROR: NullPointerException at com.example.UserService.getUser(UserService.java:42)\nTraceback: ...\nERROR: 500 Internal Server Error returned to client\nWARN: 124 requests failed in last 60s",
+    "telemetry": {"cpu_pct": 28.0, "mem_mb": 256.0, "net_rx_mb": 3.2, "net_tx_mb": 2.1, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "NullPointerException in UserService due to missing null check",
+      "severity": "high",
+      "category": "app_runtime/exception"
+    }
+  },
+  {
+    "id": 12,
+    "category": "app_runtime",
+    "container": "worker",
+    "logs": "ERROR: ModuleNotFoundError: No module named 'pandas'\nTraceback (most recent call last):\n  File 'app.py', line 3, in <module>\nERROR: application failed to start",
+    "telemetry": {"cpu_pct": 0.0, "mem_mb": 40.0, "net_rx_mb": 0.0, "net_tx_mb": 0.0, "restart_count": 5},
+    "ground_truth": {
+      "root_cause": "Missing Python dependency causing startup failure and crash loop",
+      "severity": "high",
+      "category": "app_runtime/dependency"
+    }
+  },
+  {
+    "id": 13,
+    "category": "app_runtime",
+    "container": "frontend",
+    "logs": "WARN: bundle size exceeds limit 5MB\nERROR: chunk load failed for route /dashboard\nWARN: fallback route activated\nERROR: Cannot read property 'map' of undefined",
+    "telemetry": {"cpu_pct": 15.0, "mem_mb": 190.0, "net_rx_mb": 1.2, "net_tx_mb": 0.8, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "JavaScript runtime error: undefined data passed to map() in dashboard route",
+      "severity": "medium",
+      "category": "app_runtime/exception"
+    }
+  },
+  {
+    "id": 14,
+    "category": "app_runtime",
+    "container": "auth",
+    "logs": "INFO: JWT validation started\nERROR: token signature verification failed\nWARN: possible token replay attack detected from 203.0.113.5\nERROR: blocking request from suspicious IP",
+    "telemetry": {"cpu_pct": 30.0, "mem_mb": 210.0, "net_rx_mb": 5.5, "net_tx_mb": 1.2, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "JWT signature mismatch indicating possible token forgery or key rotation issue",
+      "severity": "high",
+      "category": "app_runtime/security"
+    }
+  },
+  {
+    "id": 15,
+    "category": "app_runtime",
+    "container": "processor",
+    "logs": "WARN: job processing taking >30s (threshold: 15s)\nERROR: job timeout after 60s: job_id=792\nWARN: thread pool exhausted: 50/50 active\nERROR: new jobs rejected - executor full",
+    "telemetry": {"cpu_pct": 89.0, "mem_mb": 712.0, "net_rx_mb": 8.9, "net_tx_mb": 3.3, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "Thread pool exhaustion under high CPU load causing job timeouts and rejection",
+      "severity": "high",
+      "category": "app_runtime/performance"
+    }
+  },
+  {
+    "id": 16,
+    "category": "app_runtime",
+    "container": "notifier",
+    "logs": "INFO: sending email via smtp.mail.com:587\nERROR: SMTP connection timeout after 10s\nWARN: email delivery failed for user@example.com\nERROR: 523 queued: outbound email service unreachable",
+    "telemetry": {"cpu_pct": 5.0, "mem_mb": 95.0, "net_rx_mb": 0.1, "net_tx_mb": 0.0, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "External SMTP server unreachable causing email delivery failures",
+      "severity": "medium",
+      "category": "app_runtime/dependency"
+    }
+  },
+  {
+    "id": 17,
+    "category": "app_runtime",
+    "container": "importer",
+    "logs": "INFO: parsing CSV file upload\nERROR: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 4\nWARN: file import failed for file_id=2291\nERROR: returning 422 Unprocessable Entity",
+    "telemetry": {"cpu_pct": 18.0, "mem_mb": 165.0, "net_rx_mb": 0.3, "net_tx_mb": 0.1, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "File encoding mismatch - uploaded CSV not in UTF-8 encoding",
+      "severity": "low",
+      "category": "app_runtime/validation"
+    }
+  },
+  {
+    "id": 18,
+    "category": "app_runtime",
+    "container": "api",
+    "logs": "INFO: request received POST /api/upload (size: 512MB)\nWARN: request body exceeds limit 100MB\nERROR: 413 Request Entity Too Large\nWARN: client disconnected without retry",
+    "telemetry": {"cpu_pct": 40.0, "mem_mb": 890.0, "net_rx_mb": 512.0, "net_tx_mb": 0.1, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "Oversized request body exceeding configured upload limit",
+      "severity": "medium",
+      "category": "app_runtime/configuration"
+    }
+  },
+  {
+    "id": 19,
+    "category": "app_runtime",
+    "container": "search",
+    "logs": "INFO: indexing document batch 1024\nERROR: Elasticsearch connection refused at es:9200\nWARN: index write failed for 1024 documents\nERROR: search service degraded - falling back to DB",
+    "telemetry": {"cpu_pct": 21.0, "mem_mb": 280.0, "net_rx_mb": 0.5, "net_tx_mb": 0.2, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "Elasticsearch cluster unreachable, causing search degradation and DB fallback",
+      "severity": "high",
+      "category": "app_runtime/dependency"
+    }
+  },
+  {
+    "id": 20,
+    "category": "app_runtime",
+    "container": "streamer",
+    "logs": "INFO: WebSocket client connected: 1024 active\nWARN: memory usage spiking: 1.8GB\nERROR: out of memory: kill process or sacrifice child\nFATAL: OOM killer terminated streamer process",
+    "telemetry": {"cpu_pct": 55.0, "mem_mb": 1850.0, "net_rx_mb": 22.0, "net_tx_mb": 18.0, "restart_count": 4},
+    "ground_truth": {
+      "root_cause": "Memory leak with 1024 WebSocket connections exhausting available RAM",
+      "severity": "high",
+      "category": "app_runtime/oom"
+    }
+  },
+  {
+    "id": 21,
+    "category": "database",
+    "container": "app",
+    "logs": "ERROR: FATAL: password authentication failed for user 'appuser'\nERROR: could not connect to server: Connection refused\nWARN: database connection pool exhausted\nERROR: 500 all requests failing - no DB connection available",
+    "telemetry": {"cpu_pct": 8.0, "mem_mb": 140.0, "net_rx_mb": 0.3, "net_tx_mb": 0.1, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "PostgreSQL authentication failure likely due to credential mismatch or rotation",
+      "severity": "high",
+      "category": "database/auth"
+    }
+  },
+  {
+    "id": 22,
+    "category": "database",
+    "container": "api",
+    "logs": "WARN: connection pool at 95% capacity (19/20)\nERROR: timeout acquiring connection from pool after 5000ms\nWARN: 87 requests waiting for DB connection\nERROR: 503 returned - database pool exhausted",
+    "telemetry": {"cpu_pct": 45.0, "mem_mb": 330.0, "net_rx_mb": 6.5, "net_tx_mb": 4.2, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "DB connection pool saturation under high traffic - pool size too small",
+      "severity": "high",
+      "category": "database/connection_pool"
+    }
+  },
+  {
+    "id": 23,
+    "category": "database",
+    "container": "db",
+    "logs": "ERROR: could not write to file: No space left on device\nERROR: database disk is full\nWARN: checkpoints failing\nFATAL: database system shutdown triggered",
+    "telemetry": {"cpu_pct": 10.0, "mem_mb": 512.0, "net_rx_mb": 0.5, "net_tx_mb": 0.3, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "PostgreSQL data directory full - database cannot write WAL or data files",
+      "severity": "high",
+      "category": "database/disk"
+    }
+  },
+  {
+    "id": 24,
+    "category": "database",
+    "container": "migrator",
+    "logs": "INFO: running migration v42\nERROR: ERROR: column 'user_id' of relation 'orders' already exists\nERROR: migration failed at step 42\nWARN: rolled back to v41",
+    "telemetry": {"cpu_pct": 3.0, "mem_mb": 80.0, "net_rx_mb": 0.1, "net_tx_mb": 0.05, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "DB migration failure due to schema conflict - column already exists",
+      "severity": "medium",
+      "category": "database/migration"
+    }
+  },
+  {
+    "id": 25,
+    "category": "database",
+    "container": "api",
+    "logs": "WARN: slow query detected: 12435ms (threshold 1000ms)\nWARN: query: SELECT * FROM orders WHERE created_at > '2023-01-01' (no index)\nERROR: query timeout after 30s\nWARN: 34 slow queries in last 5 minutes",
+    "telemetry": {"cpu_pct": 72.0, "mem_mb": 620.0, "net_rx_mb": 4.4, "net_tx_mb": 3.1, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "Missing index on orders.created_at causing full table scans and timeouts",
+      "severity": "high",
+      "category": "database/performance"
+    }
+  },
+  {
+    "id": 26,
+    "category": "database",
+    "container": "replica",
+    "logs": "INFO: replication lag: 120s\nWARN: replica is 180s behind primary\nERROR: replication slot invalidated: too much WAL accumulated\nWARN: replica disconnected from primary",
+    "telemetry": {"cpu_pct": 35.0, "mem_mb": 480.0, "net_rx_mb": 8.0, "net_tx_mb": 1.2, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "PostgreSQL replica lag exceeding threshold causing replication slot invalidation",
+      "severity": "high",
+      "category": "database/replication"
+    }
+  },
+  {
+    "id": 27,
+    "category": "database",
+    "container": "app",
+    "logs": "ERROR: deadlock detected\nDETAIL: Process 1234 waits for ShareLock on transaction 5678\nHINT: See http://www.postgresql.org/docs/current/explicit-locking.html\nWARN: 12 transactions rolled back due to deadlock in last minute",
+    "telemetry": {"cpu_pct": 58.0, "mem_mb": 310.0, "net_rx_mb": 5.2, "net_tx_mb": 3.8, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "Database deadlock causing transaction rollbacks under concurrent load",
+      "severity": "high",
+      "category": "database/deadlock"
+    }
+  },
+  {
+    "id": 28,
+    "category": "database",
+    "container": "backup",
+    "logs": "INFO: starting nightly backup\nERROR: pg_dump: error: query failed: SSL connection required\nWARN: backup failed for database: appdb\nERROR: backup file not written to s3://backups/appdb/",
+    "telemetry": {"cpu_pct": 5.0, "mem_mb": 95.0, "net_rx_mb": 0.0, "net_tx_mb": 0.0, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "Backup job failing due to missing SSL configuration for pg_dump connection",
+      "severity": "medium",
+      "category": "database/backup"
+    }
+  },
+  {
+    "id": 29,
+    "category": "database",
+    "container": "cleaner",
+    "logs": "INFO: running table vacuum on orders\nWARN: table bloat ratio 82% for orders table\nWARN: VACUUM unable to reclaim space: active long-running transaction holds lock\nERROR: autovacuum skipped: lock timeout",
+    "telemetry": {"cpu_pct": 12.0, "mem_mb": 220.0, "net_rx_mb": 0.2, "net_tx_mb": 0.1, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "Long-running transaction blocking VACUUM causing table bloat and performance degradation",
+      "severity": "medium",
+      "category": "database/vacuum"
+    }
+  },
+  {
+    "id": 30,
+    "category": "database",
+    "container": "app",
+    "logs": "ERROR: prepared statement pstmt_0 already exists\nERROR: ERROR: cached plan must not change result type\nWARN: statement cache invalidated after schema change\nERROR: 40 requests failed with prepared statement error",
+    "telemetry": {"cpu_pct": 25.0, "mem_mb": 270.0, "net_rx_mb": 3.1, "net_tx_mb": 2.4, "restart_count": 0},
+    "ground_truth": {
+      "root_cause": "Prepared statement cache stale after schema migration - needs connection reset",
+      "severity": "medium",
+      "category": "database/prepared_statement"
+    }
+  }
+]

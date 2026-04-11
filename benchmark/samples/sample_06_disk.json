@@ -1,0 +1,10 @@
+{
+  "id": "infra_01",
+  "category": "infrastructure",
+  "description": "No space left on device",
+  "logs": "ERROR: could not extend file: No space left on device\npostgres: could not write to file base/16384/2619: No space left on device\n",
+  "ground_truth": {
+    "severity": "high",
+    "root_cause_keywords": ["disk", "space", "storage"]
+  }
+}

@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 .DS_Store
 data/
+docs/RND_IMPLEMENTATION_PLAN.md
+docs/IMPLEMENTATION_STATUS.md

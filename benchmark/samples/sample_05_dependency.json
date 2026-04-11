@@ -1,0 +1,10 @@
+{
+  "id": "dep_01",
+  "category": "application",
+  "description": "Upstream HTTP 503",
+  "logs": "requests.exceptions.HTTPError: 503 Server Error: Service Unavailable for url: http://payment-svc:8080/charge\nRetrying in 2s...\n",
+  "ground_truth": {
+    "severity": "medium",
+    "root_cause_keywords": ["503", "upstream", "dependency"]
+  }
+}

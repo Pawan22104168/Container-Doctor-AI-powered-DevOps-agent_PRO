@@ -1,0 +1,10 @@
+{
+  "id": "net_01",
+  "category": "infrastructure",
+  "description": "DNS resolution failure",
+  "logs": "getaddrinfo EAI_AGAIN redis.internal:6379\nError: getaddrinfo ENOTFOUND redis.internal\nat TCPConnectWrap.afterConnect [as oncomplete]\n",
+  "ground_truth": {
+    "severity": "high",
+    "root_cause_keywords": ["dns", "ENOTFOUND", "network"]
+  }
+}

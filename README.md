@@ -225,27 +225,31 @@ Every repair action on the dashboard requires entering the `DASHBOARD_PASSWORD`.
 
 ## 🎨 3. Visual Gallery & Screenshots
 
-### 📊 Mission Control Dashboard — Gemini Cloud Mode
-The premium glassmorphism dashboard with the **Gemini Cloud** AI engine selected. Real-time telemetry panels show CPU, RAM, and Network I/O in the sidebar.
+### 📊 Mission Control Dashboard
+The premium glassmorphism dashboard running active monitoring. Real-time telemetry panels show CPU, RAM, and Network I/O in the sidebar.
+![Dashboard](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-00-30.png)
 
-![Dashboard — Gemini Cloud Mode](docs/assets/Screenshot%20From%202026-04-05%2013-58-43.png)
+### 🚨 Live AI Diagnosis Card
+When an error is detected, the dashboard provides a deep Root Cause analysis, severity tagging, and actionable fix suggestions.
+![Live Diagnosis](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-00-31.png)
 
-### 🦙 Mission Control Dashboard — Local Ollama Mode  
-Same dashboard with the **Local Ollama** engine toggled on. Notice the "System stable" message when no incidents are detected.
+### 🤖 Interactive Incident Copilot
+Engage in a live chat with the AI using context of the failing container logs to orchestrate custom recovery commands.
+![Incident Copilot](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-00-46.png)
 
-![Dashboard — Local Ollama Mode](docs/assets/Screenshot%20From%202026-04-05%2014-20-45.png)
+### 📦 Containers Panel with Filtering
+A high-performance modal natively exposing the status of tracked host containers. Filter by active execution states.
+![Containers Panel](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-01-47.png)
 
-### 🚨 Live Incident Detection — AI Diagnosis Card
-When an error is detected, the dashboard displays a **Diagnostic Card** with:
-- Container name and status badge (`CRITICAL - DATABASE CONNECTION FAILURE`)
-- AI-generated **Root Cause** diagnosis
-- **Suggested Fix** with step-by-step instructions
-- **Impact Assessment** explaining downstream effects
-- **💡 Config Suggestions** with specific variable changes
-- **🔧 REPAIR** and **✕ DISMISS** action buttons
+### 🕒 History Archive Modal
+Clean separation of duties: view historical dismissed incidents or active outages via the searchable archive.
+![History Archive Modal](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-02-38.png)
 
-![AI Diagnosis Card — Live Incident](docs/assets/Screenshot%20From%202026-04-05%2016-32-48.png)
+### ⚙️ Dynamic Provider & Model Settings
+Hot-swap AI providers (Gemini / Ollama) or upgrade inference models dynamically right from the dashboard without code reloads.
+![Provider Settings](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-02-54.png)
 
+<<<<<<< HEAD
 ### 📋 Detailed Diagnosis View with Config Suggestions
 Scroll down to see the full diagnosis including config suggestions like "Review database connection string" and "Implement connection pooling."
 
@@ -260,11 +264,19 @@ Clicking **REPAIR** triggers the authorization handshake. Only verified engineer
 After entering the correct password, the container is restarted and the user receives a "Restarted" confirmation dialog.
 
 ![Repair Success — Container Restarted](docs/assets/Screenshot%20From%202026-04-05%2016-33-55.png)
+=======
+### 🔐 Multi-Step Authorization
+Security-first architecture: clicking REPAIR requires successful credential verification to enforce team compliance.
+![Password Prompt](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-03-14.png)
+>>>>>>> 8ade23a (feat: Complete PRO Dashboard features, filtering, and refined README)
 
 ### 💬 Slack Integration — Live Alerts Channel
-Real-time alerts posted to your Slack channel with severity badges, root cause analysis, container names, suggested fixes, and impact assessments.
+Real-time alerts posted to your designated Slack channel for offline monitoring.
+![Slack Alerts](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-03-41.png)
 
-![Slack Alerts — Live Diagnosis Feed](docs/assets/Screenshot%20From%202026-04-05%2016-35-27.png)
+### 🎁 Incident Bundle Inspector
+Easily review the raw diagnostic logs, docker-state anomalies, and AI prompt context that generated the active alert.
+![Incident Bundle](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-11-00.png)
 
 ---
 
@@ -295,7 +307,7 @@ nano .env              # Edit with your credentials
 ### Step 3: Launch the Full Stack
 ```bash
 # Build and start all 7 services in detached mode
-make up
+sudo docker compose up --build -d
 ```
 
 This runs `sudo docker compose up --build -d`, which:
@@ -308,7 +320,7 @@ This runs `sudo docker compose up --build -d`, which:
 ### Step 4: Verify the Stack
 ```bash
 # Check the Doctor's own heartbeat
-make health
+curl http://localhost:8080/api/health
 
 # Expected output:
 # {"docker": true, "db": true, "ollama": false, "gemini": true}
@@ -320,7 +332,8 @@ Navigate to **http://localhost:8080** in your browser. You should see the Missio
 ### Step 6: Run the Audit (Optional)
 ```bash
 # Verify Docker socket permissions and agent connectivity
-make diag
+ls -la /var/run/docker.sock
+sudo docker logs container_doctor | tail -n 50
 ```
 
 ---
@@ -534,11 +547,11 @@ sequenceDiagram
 3. The **Request URL** field needs your publicly accessible endpoint (see Step 4)
 
 #### 4. The ngrok Bridge
-Since the Doctor runs on your local machine, Slack needs a public URL to send button callbacks:
+Since the Doctor runs on your local machine, Slack needs a public URL to send button callbacks. You'll need to run ngrok:
 
 ```bash
-# Start the secure tunnel (opens tunnel to localhost:8080)
-make ngrok
+# Start the secure tunnel
+ngrok http 8080
 ```
 
 Expected output:
@@ -555,50 +568,13 @@ Forwarding    https://abc123.ngrok-free.app -> http://localhost:8080
 #### 6. Test the Full Flow
 ```bash
 # Inject a test error into the web container
-make test-error
+sudo docker exec web /bin/sh -c "echo 'ERROR: test failure' > /proc/1/fd/2"
 
 # Watch the Doctor detect it and send a Slack alert
-make logs
+sudo docker logs container_doctor -f
 ```
 
 Within ~30 seconds, you should receive a Slack alert with **🚀 Approve Fix** and **❌ Ignore** buttons.
-
----
-
-## 🚀 8. Operational Command Mastery (The Makefile Protocol)
-
-Every operational task is distilled into a single `make` command:
-
-### Complete Command Reference
-
-| Command | What It Does | When To Use |
-|---------|-------------|-------------|
-| `make up` | `sudo docker compose up --build -d` | **Production launch**: Build all images and start the full 7-service stack in detached mode |
-| `make down` | `sudo docker compose down` | **Full stop**: Stop and remove all containers (data volumes preserved) |
-| `make start` | `sudo docker compose up --build -d` + prints Individual mode hint | **Dev/Individual mode**: Same as `up` but with guidance for Slack/ngrok setup |
-| `make logs` | `sudo docker compose logs -f container_doctor` | **Live monitoring**: Watch the Doctor's AI reasoning process in real-time |
-| `make diag` | `ls -la /var/run/docker.sock` + `docker logs container_doctor | tail -n 50` | **Host audit**: Verify Docker socket permissions, UID, and recent agent activity |
-| `make test-error` | `docker exec web /bin/sh -c "echo 'ERROR: ...' > /proc/1/fd/2"` | **Fire drill**: Inject a fake error into the `web` container to test AI + Slack pipeline |
-| `make health` | `curl http://localhost:8080/api/health` | **Heartbeat check**: Quick JSON response showing Docker, DB, Ollama, and Gemini connectivity |
-| `make ngrok` | `ngrok http 8080` | **Slack bridge**: Open an ngrok tunnel for interactive Slack button callbacks |
-
-### Usage Examples
-
-```bash
-# === TEAM EDITION (Production) ===
-make up              # Start everything
-make logs            # Monitor in real-time
-make health          # Quick status check
-make diag            # Debug connectivity issues
-make test-error      # Simulate an incident
-make down            # Shutdown
-
-# === INDIVIDUAL EDITION (Development + Slack) ===
-make start           # Start with dev hints
-make ngrok           # Open Slack tunnel (separate terminal)
-make test-error      # Test the full Slack flow
-make logs            # Watch AI diagnose in real-time
-```
 
 ---
 
@@ -757,7 +733,6 @@ container-doctor/
 ├── container_doctor.py      # 🧠 Core engine (876 lines) — monitoring, AI, dashboard, APIs
 ├── docker-compose.yaml      # 🐳 7-service orchestration with health checks
 ├── Dockerfile               # 📦 Python 3.10-slim with curl for health checks
-├── Makefile                 # ⚡ Operational command shortcuts
 ├── requirements.txt         # 📋 Python dependencies (pinned urllib3)
 ├── .env                     # 🔐 Environment configuration (gitignored)
 ├── .gitignore               # 🚫 Excludes .env, data/, venv/, __pycache__/
@@ -832,14 +807,15 @@ DASHBOARD_PASSWORD=your-32-char-random-string
 
 ```bash
 # Full system audit
-make diag
+ls -la /var/run/docker.sock
+sudo docker logs container_doctor | tail -n 50
 
 # Check all component connectivity
-make health
+curl http://localhost:8080/api/health
 # Expected: {"docker":true,"db":true,"ollama":false,"gemini":true}
 
 # Watch AI reasoning live
-make logs
+sudo docker logs container_doctor -f
 
 # Check Docker socket permissions
 ls -la /var/run/docker.sock
@@ -852,7 +828,7 @@ sudo docker exec -it db psql -U pawan -d dockerdb -c "SELECT count(*) FROM diagn
 open http://localhost:5050
 
 # Inject test error
-make test-error
+sudo docker exec web /bin/sh -c "echo 'ERROR: test failure' > /proc/1/fd/2"
 
 # Check if containers are running
 sudo docker compose ps

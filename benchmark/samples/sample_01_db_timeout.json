@@ -1,0 +1,10 @@
+{
+  "id": "db_01",
+  "category": "database",
+  "description": "Postgres connection pool exhausted",
+  "logs": "2026-04-01T10:00:01Z ERROR sqlalchemy.pool.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00s\n2026-04-01T10:00:02Z WARNING api: retrying database connection (3/5)\n",
+  "ground_truth": {
+    "severity": "high",
+    "root_cause_keywords": ["pool", "timeout", "connection"]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "app_01",
+  "category": "application",
+  "description": "Unhandled KeyError in API",
+  "logs": "Traceback (most recent call last):\n  File \"/app/main.py\", line 42, in handler\n    return data[\"missing_key\"]\nKeyError: 'missing_key'\n127.0.0.1 - - [01/Apr/2026:10:05:00 +0000] \"GET /api/item HTTP/1.1\" 500 -\n",
+  "ground_truth": {
+    "severity": "medium",
+    "root_cause_keywords": ["KeyError", "exception", "code"]
+  }
+}
