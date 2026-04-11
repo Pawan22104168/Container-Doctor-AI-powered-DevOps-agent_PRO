@@ -251,8 +251,8 @@ Every repair action on the dashboard requires entering the `DASHBOARD_PASSWORD`.
 ![History Archive Modal](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-02-38.png)
 
 ### ⚙️ Dynamic Provider & Model Settings
-**What it does:** Provides dropdown selectors to hot-swap between different Gemini models and locally installed Ollama models, as well as a master toggle to switch the active AI provider entirely.
-**Why it's there:** Infrastructure changes constantly. This setting allows engineers to compare diagnostic accuracy effortlessly (e.g., testing `gemini-1.5-pro` against `llama3`), quickly falling back on local compute if API rate limits are exhausted, all without restarting the core Agent code.
+**What it does:** Provides a comprehensive dropdown interface directly on the dashboard where you can actively choose and hot-swap between different cloud models (like `gemini-1.5-pro` vs `gemini-2.5-flash`) and local models (like `llama3` or `mistral`). 
+**Why it's there:** We built this so you can perform real-time **diagnosis comparison** between different AI models right then and there. It allows you to experiment with telemetry analysis latency and diagnosis accuracy without ever needing to touch the `.env` file or restart the server. If Gemini hits an API limit, you can instantly toggle the active provider to Ollama and keep your debugging session alive.
 ![Provider Settings](docs/new%20screenshots/Screenshot%20From%202026-04-11%2012-02-54.png)
 
 ### 📋 Detailed Diagnosis View with Config Suggestions
@@ -273,7 +273,7 @@ Every repair action on the dashboard requires entering the `DASHBOARD_PASSWORD`.
 ### 💬 Slack Integration — Live Alerts Channel
 **What it does:** Pushes rich, formatted telemetry regarding the live incident to an external Slack channel, mapping root causes and impact assessments automatically.
 **Why it's there:** Modern DevOps happens asynchronously. Engineers on pager duty are notified immediately wherever they are, without having to monitor the Mission Control dashboard physically.
-![Slack Alerts — Live Diagnosis Feed](docs/assets/Screenshot%20From%202026-04-05%2016-35-27.png)
+![Slack Alerts — Live Diagnosis Feed](docs/assets/slack_alerts.png)
 
 ### 🎁 Incident Bundle Inspector
 **What it does:** Renders a raw JSON readout of the diagnosis event, the container telemetry array (CPU/RAM at time of fault), and the literal prompt sent to the LLM.
